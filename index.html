@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cambridge study hub</title>
+<meta name="claude:search" content="A study hub for Cambridge Lower Secondary Stage 8 and Stage 9 learners preparing for Checkpoint and IGCSE. Pick a subject from a shelf of coloured book spines, filter by stage and type, and open free lessons, practice, official past papers and free books. Learners tick off what they have used, and a weekly routine and parent notes sit below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, for two teenagers: clear, friendly, never babyish
+   IDEA a bookshelf: each subject is a coloured book spine you pull out to open its pages
+   PICTURE the shelf of spines across the full width, the chosen one pulled forward
+   COLOUR white ground, ink #14213d, one colour per subject spine, sunflower #ffc83d marks progress
+   TYPE Lexend (designed for reading ease) 800 for titles, 400 for text
+   LAYOUT title and learner switch on one row, shelf below full width, filters, cards in auto-fit grid; phone: shelf scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141f);--ink:light-dark(#14213d,#eef1f7);--soft:light-dark(#5b6478,#a3abbd);--line:light-dark(#e3e6ee,#283044);--card:light-dark(#f6f7fb,#181e2d);--wood:light-dark(#c98b53,#6b4529);--wood2:light-dark(#a86c39,#4e3220);--sun:#ffc83d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+.lede{margin:10px 0 0;color:var(--soft);max-width:60ch}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who span{color:var(--soft);font-size:14px}
+.who button,.chip{font:500 15px Lexend,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.who button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.shelf{margin-top:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding-top:22px}
+.books{display:flex;gap:10px;align-items:end;min-width:max-content;padding:0 6px;border-bottom:18px solid var(--wood);box-shadow:0 6px 0 var(--wood2)}
+.spine{scroll-snap-align:start;flex:none;width:clamp(104px,12.4vw,150px);height:var(--h);border:0;border-radius:8px 8px 0 0;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 78%,#000) 0 8%,var(--c) 8% 86%,color-mix(in srgb,var(--c) 85%,#fff) 86%);color:#fff;font:800 19px/1.1 Lexend,sans-serif;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:14px 12px 12px 18px;text-align:left;transition:transform .25s ease}
+.spine small{font-weight:500;font-size:13px;opacity:.92}
+.spine i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.3);margin-top:8px;overflow:hidden}
+.spine i b{display:block;height:100%;background:var(--sun)}
+.spine .band2{height:10px;background:rgba(255,255,255,.22);margin:0 -12px 0 -18px}
+.spine[aria-pressed=true]{transform:translateY(-18px);box-shadow:0 18px 0 -8px rgba(0,0,0,.18)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:26px 0 18px}
+.group{display:flex;gap:8px;flex-wrap:wrap}
+.search{flex:1 1 220px}
+.search input{width:100%;min-height:44px;font:16px Lexend,sans-serif;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;border-top:6px solid var(--sc);padding-top:14px}
+.head h2{margin:0;font-size:28px;line-height:1.1;letter-spacing:-.01em}
+.head p{margin:0;color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border-radius:14px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent}
+.card.done{border-color:var(--sun)}
+.card h3{margin:0;font-size:18px;line-height:1.25}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card p{margin:0;font-size:15px;color:var(--soft);flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--sc) 16%,var(--bg));white-space:nowrap}
+.tag.paid{background:color-mix(in srgb,var(--sun) 40%,var(--bg))}
+.tick{display:flex;align-items:center;gap:10px;font-size:14px;min-height:40px;cursor:pointer;color:var(--soft)}
+.tick input{width:22px;height:22px;accent-color:#e0a800}
+.empty{padding:30px;text-align:center;color:var(--soft);background:var(--card);border-radius:14px}
+.lower{background:var(--card)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 40px}
+.cols h2{font-size:26px;margin:0 0 12px;line-height:1.15}
+.week{list-style:none;margin:0;padding:0}
+.week li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.week b{font-weight:800}
+ol.steps{margin:0;padding-left:1.2em}
+ol.steps li{margin-bottom:8px}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:600px){.spine{width:96px;font-size:16px}.head h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.spine{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Cambridge study hub</h1>
+      <p class="lede">Free lessons, practice and official papers for Stage 8, Stage 9 Checkpoint and the start of IGCSE. Pick a book from the shelf.</p>
+    </div>
+    <div class="who" role="group" aria-label="Who is studying">
+      <span>Studying now:</span>
+      <button id="p0" type="button">Learner 1</button>
+      <button id="p1" type="button">Learner 2</button>
+      <button id="ren" type="button" class="chip" aria-label="Rename learner">Rename</button>
+    </div>
+  </div>
+  <div class="shelf" id="shelf"><div class="books" id="books"></div></div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <div class="bar">
+    <div class="group" id="lv" role="group" aria-label="Stage"></div>
+    <div class="group" id="kd" role="group" aria-label="Type"></div>
+    <label class="search"><input id="q" type="search" placeholder="Search, e.g. algebra, poetry, forces" aria-label="Search resources"></label>
+  </div>
+  <section id="list" aria-live="polite"></section>
+</div></main>
+
+<section class="band lower"><div class="wrap cols">
+  <div>
+    <h2>A week that works</h2>
+    <ul class="week">
+      <li><b>Mon</b><span>Maths: Corbettmaths 5-a-day (15 min) plus one Khan Academy unit</span></li>
+      <li><b>Tue</b><span>Science: one BBC Bitesize or Oak lesson, then a PhET simulation on the same topic</span></li>
+      <li><b>Wed</b><span>English: read 30 min (Open Library or Gutenberg), write one paragraph in Write &amp; Improve</span></li>
+      <li><b>Thu</b><span>Maths again: a Dr Frost or Maths Genie topic you got wrong last week</span></li>
+      <li><b>Fri</b><span>Second language or computing: Duolingo/TV5Monde, or a Python project</span></li>
+      <li><b>Sat</b><span>One past paper section, timed, marked with the mark scheme</span></li>
+      <li><b>Sun</b><span>Rest. Look over the mistakes list for 10 minutes</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>How to use a past paper</h2>
+    <ol class="steps">
+      <li>Do it under time, closed book, the way the real exam runs.</li>
+      <li>Mark it yourself with the official mark scheme, line by line.</li>
+      <li>Write every lost mark in a "mistakes" notebook: the topic and why.</li>
+      <li>Re-learn those topics with a video or notes from this hub.</li>
+      <li>Redo the same questions a week later without looking.</li>
+    </ol>
+    <p class="note">Stage 8 learners: use Stage 9 Checkpoint specimen papers as a stretch late in the year, not before.</p>
+  </div>
+  <div>
+    <h2>Notes for a parent</h2>
+    <ol class="steps">
+      <li>Cambridge only publishes a few specimen papers openly. The school can download full Checkpoint past papers from the Cambridge Lower Secondary support site: ask the teacher for copies.</li>
+      <li>Ask the school for the exact coursebook list (publisher and ISBN). Cambridge University Press, Hodder and Collins all make endorsed Stage 8 and 9 books; owning the Learner's Book and Workbook is the best paid buy.</li>
+      <li>Save My Exams (paid, about the price of one tutoring hour a month) becomes worth it once IGCSE starts.</li>
+      <li>Ticks are saved in this browser only. Use the same device for each child, or each child's own device.</li>
+    </ol>
+  </div>
+</div></section>
+
+<script>
+{
+const S={
+ maths:{n:"Maths",c:"#2f6fec",h:200},
+ english:{n:"English",c:"#d6336c",h:178},
+ science:{n:"Science",c:"#11956b",h:212,note:"Grade 9 takes Biology and Physics, no Chemistry. Grade 8 covers all three."},
+ computing:{n:"Computing",c:"#6741d9",h:168},
+ humanities:{n:"Geography & History",c:"#c2560e",h:190},
+ french:{n:"French",c:"#0b7285",h:160},
+ papers:{n:"Past papers",c:"#343a40",h:222}
+};
+const L={S8:"Stage 8",S9:"Stage 9 / Checkpoint",IG:"IGCSE prep"};
+const K={learn:"Lessons & videos",practice:"Practice",notes:"Revision notes",paper:"Past papers",book:"Books",tool:"Tools"};
+const CIE="https://www.cambridgeinternational.org/programmes-and-qualifications/";
+const R=[
+ // Maths
+ ["maths","Khan Academy: maths","https://www.khanacademy.org/math","learn","S8 S9 IG","Free video lessons with practice that adapts as you go. Start with Pre-algebra, then Algebra 1 and Geometry."],
+ ["maths","Corbettmaths 5-a-day","https://corbettmaths.com/5-a-day/","practice","S8 S9 IG","Five mixed questions a day with answers. The single best daily habit for maths."],
+ ["maths","Corbettmaths videos and worksheets","https://corbettmaths.com/","learn","S8 S9 IG","Short videos for every topic, each with a worksheet and answers."],
+ ["maths","Dr Frost Maths","https://www.drfrost.org/","practice","S8 S9 IG","Free account with thousands of questions, sorted by topic, that mark themselves."],
+ ["maths","Maths Genie","https://www.mathsgenie.co.uk/","practice","S9 IG","Exam-style questions by topic and grade with video solutions. Great bridge to IGCSE."],
+ ["maths","Seneca Learning","https://senecalearning.com/","notes","S8 S9 IG","Free courses for KS3 and Cambridge IGCSE that turn notes into quick quizzes."],
+ ["maths","Desmos graphing calculator","https://www.desmos.com/calculator","tool","S8 S9 IG","Draw any graph instantly to see what an equation looks like."],
+ ["maths","GeoGebra","https://www.geogebra.org/","tool","S8 S9 IG","Geometry, graphs and 3D shapes you can drag and explore."],
+ ["maths","Cambridge Lower Secondary Maths curriculum","https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/mathematics/","notes","S8 S9","The official outline of what Stage 8 and 9 cover. Use it as a checklist."],
+ ["maths","Hodder Checkpoint Maths 9 sample pages","https://media.hachettelearning.com/media/medialibraries/hodder/samples/mathematics/11-14/cambridge-checkpoint-lower-secondary-mathematics/mathematics-students-book-9-sample-pages-9781398302044.pdf","book","S9","Free sample chapters from an endorsed Stage 9 coursebook (PDF)."],
+ // English
+ ["english","Write & Improve (Cambridge)","https://writeandimprove.com/","practice","S8 S9 IG","Free tool from Cambridge: write, get instant feedback, rewrite."],
+ ["english","Open Library","https://openlibrary.org/","book","S8 S9 IG","Borrow real e-books for free with an account, like a public library."],
+ ["english","Project Gutenberg","https://www.gutenberg.org/","book","S8 S9 IG","70,000+ free classic books (Dickens, Austen, Conan Doyle) to read or download."],
+ ["english","BBC Bitesize KS3 English","https://www.bbc.co.uk/bitesize/levels/z4kw2hv","learn","S8 S9","Reading, writing, grammar and poetry for ages 11 to 14. Open KS3, then English."],
+ ["english","Oak National Academy: English","https://www.thenational.academy/","learn","S8 S9","Full free video lessons with quizzes, planned by teachers."],
+ ["english","Cambridge Lower Secondary English curriculum","https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/english/","notes","S8 S9","What reading, writing and speaking skills Stage 8 and 9 expect."],
+ // Science
+ ["science","PhET simulations","https://phet.colorado.edu/","tool","S8 S9 IG","Free interactive experiments: circuits, forces, states of matter, cells."],
+ ["science","BBC Bitesize KS3 Science","https://www.bbc.co.uk/bitesize/levels/z4kw2hv","learn","S8 S9","Biology, chemistry and physics with short quizzes. Open KS3, then Science."],
+ ["science","Oak National Academy: Science","https://www.thenational.academy/","learn","S8 S9","Complete lessons with video, worksheet and exit quiz."],
+ ["science","Khan Academy: science","https://www.khanacademy.org/science","learn","S8","Middle-school biology, chemistry and physics."],
+ ["science","Khan Academy: biology","https://www.khanacademy.org/science/biology","learn","S9 IG","High-school biology: cells, genetics, ecology, human body."],
+ ["science","Khan Academy: physics","https://www.khanacademy.org/science/physics","learn","S9 IG","Forces, energy, waves and electricity with worked examples."],
+ ["science","Cognito","https://cognitoedu.org/","learn","S9 IG","Free GCSE/IGCSE biology and physics videos with quizzes and progress tracking."],
+ ["science","CK-12 free textbooks","https://www.ck12.org/","book","S8 S9 IG","Free online science and maths textbooks with practice."],
+ ["science","Isaac Physics","https://isaacphysics.org/","practice","S9 IG","Free problem-solving practice from the University of Cambridge."],
+ ["science","Save My Exams: IGCSE science notes","https://www.savemyexams.com/igcse/","notes","IG","Revision notes written for Cambridge IGCSE. Some free, full access paid.",1],
+ // Computing
+ ["computing","Raspberry Pi Projects","https://projects.raspberrypi.org/","practice","S8 S9 IG","Step-by-step coding projects in Scratch, Python and web."],
+ ["computing","Scratch","https://scratch.mit.edu/","tool","S8","Block coding to learn loops, variables and logic."],
+ ["computing","Khan Academy: computing","https://www.khanacademy.org/computing","learn","S8 S9 IG","Programming, the internet and how computers work."],
+ ["computing","Isaac Computer Science","https://isaaccomputerscience.org/","notes","IG","Free notes and questions for GCSE/IGCSE-level computer science."],
+ // Humanities
+ ["humanities","BBC Bitesize KS3 Geography","https://www.bbc.co.uk/bitesize/levels/z4kw2hv","learn","S8 S9","Rivers, weather, population, development. Open KS3, then Geography."],
+ ["humanities","BBC Bitesize KS3 History","https://www.bbc.co.uk/bitesize/levels/z4kw2hv","learn","S8 S9","World and British history with source skills. Open KS3, then History."],
+ ["humanities","Internet Geography","https://www.internetgeography.net/","notes","S9 IG","Clear case studies and notes for secondary geography."],
+ ["humanities","Khan Academy: world history","https://www.khanacademy.org/humanities/world-history","learn","S9 IG","From ancient civilisations to the 20th century."],
+ ["humanities","Crash Course (YouTube)","https://www.youtube.com/@crashcourse","learn","S9 IG","Fast, lively videos on history, geography and science."],
+ // French
+ ["french","TV5Monde Apprendre","https://apprendre.tv5monde.com/","learn","S8 S9 IG","Free French exercises built on real videos, sorted by level A1 to B2."],
+ ["french","Duolingo","https://www.duolingo.com/","practice","S8 S9","10 minutes a day of vocabulary and grammar."],
+ ["french","Seneca: KS3 French","https://senecalearning.com/en-GB/revision-notes/ks3/french/french-ks3","notes","S8 S9","Free revision course that quizzes you as you read."],
+ ["french","BBC Bitesize KS3 French","https://www.bbc.co.uk/bitesize/levels/z4kw2hv","learn","S8 S9","Topic vocabulary and grammar with audio. Open KS3, then French."],
+ // Past papers
+ ["papers","Where to get Checkpoint past papers","https://help.cambridgeinternational.org/hc/en-gb/articles/360000055098-Where-can-I-find-past-papers-for-Cambridge-Lower-Secondary-Checkpoint","paper","S9","Cambridge's own guide: one set of specimen papers is public; full past papers are on the support site your school logs in to."],
+ ["papers","IGCSE Maths 0580 past papers","https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-0580/past-papers/","paper","IG","Official recent papers with mark schemes and examiner reports."],
+ ["papers","IGCSE English First Language 0500","https://www.cambridgeinternational.org/programmes-and-qualifications/view/cambridge-igcse-english-first-language-0500/past-papers/","paper","IG","Official papers, inserts and mark schemes."],
+ ["papers","IGCSE Biology 0610","https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-biology-0610/past-papers/","paper","IG","Official papers and mark schemes."],
+ ["papers","IGCSE Physics 0625","https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-physics-0625/past-papers/","paper","IG","Official papers and mark schemes."],
+ ["papers","IGCSE French 0520","https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-french-foreign-language-0520/past-papers/","paper","IG","Reading, listening and writing papers with mark schemes."],
+ ["papers","IGCSE History 0470","https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-history-0470/past-papers/","paper","IG","Official papers and mark schemes."],
+ ["papers","Physics & Maths Tutor","https://www.physicsandmathstutor.com/","paper","IG","Older Cambridge IGCSE papers sorted by topic, plus free notes and flashcards."],
+ ["papers","Save My Exams: past papers by topic","https://www.savemyexams.com/igcse/boards/cie/past-papers/","paper","IG","Cambridge IGCSE questions grouped by topic. Some free, full access paid.",1]
+].map((r,i)=>({id:"r"+i,s:r[0],t:r[1],u:r[2],k:r[3],lv:r[4].split(" "),d:r[5],paid:!!r[6]}));
+
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let names=store.get("hub-names",["Learner 1","Learner 2"]);
+let who=store.get("hub-who",0);
+let done=store.get("hub-done",[{},{}]);
+let lv=store.get("hub-lv","all"),kd="all",q="";
+let sub=(location.hash.slice(1) in S)?location.hash.slice(1):store.get("hub-sub","maths");
+if(!(sub in S))sub="maths";
+
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+function drawWho(){[0,1].forEach(i=>{const b=$("p"+i);b.textContent=names[i];b.setAttribute("aria-pressed",who===i)})}
+function pct(s){const all=R.filter(r=>r.s===s);const d=all.filter(r=>done[who][r.id]).length;return all.length?Math.round(d/all.length*100):0}
+function drawShelf(){
+ $("books").innerHTML=Object.entries(S).map(([k,v])=>{const p=pct(k);return `<button class="spine" type="button" data-s="${k}" aria-pressed="${k===sub}" style="--c:${v.c};--h:${v.h}px"><span>${v.n}</span><span><span class="band2"></span><small>${p}% explored</small><i><b style="width:${p}%"></b></i></span></button>`}).join("");
+}
+function chips(el,obj,cur,key){el.innerHTML=[["all","All"],...Object.entries(obj)].map(([k,v])=>`<button class="chip" type="button" data-${key}="${k}" aria-pressed="${k===cur}">${v}</button>`).join("")}
+function drawList(){
+ const s=S[sub];const ql=q.trim().toLowerCase();
+ const rows=R.filter(r=>(ql?true:r.s===sub)&&(lv==="all"||r.lv.includes(lv))&&(kd==="all"||r.k===kd)&&(!ql||(r.t+" "+r.d+" "+S[r.s].n).toLowerCase().includes(ql)));
+ const head=ql?`Results for "${esc(q.trim())}"`:esc(s.n);
+ const d=rows.filter(r=>done[who][r.id]).length;
+ $("list").style.setProperty("--sc",ql?"#343a40":s.c);
+ $("list").innerHTML=`<div class="head"><h2>${head}</h2><p>${rows.length} resources · ${esc(names[who])} has used ${d}</p></div>${!ql&&s.note?`<p class="lede" style="margin:10px 0 0">${esc(s.note)}</p>`:""}`+
+ (rows.length?`<div class="grid">${rows.map(r=>`<article class="card${done[who][r.id]?" done":""}" style="--sc:${S[r.s].c}"><h3><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a></h3><p>${esc(r.d)}</p><div class="tags"><span class="tag">${K[r.k]}</span>${r.lv.map(l=>`<span class="tag">${L[l]}</span>`).join("")}${r.paid?'<span class="tag paid">Partly paid</span>':""}</div><label class="tick"><input type="checkbox" data-id="${r.id}"${done[who][r.id]?" checked":""}> I've used this</label></article>`).join("")}</div>`
+ :`<div class="empty">Nothing matches. Try "All" stages or clear the search.</div>`);
+}
+function all(){drawWho();drawShelf();chips($("lv"),L,lv,"lv");chips($("kd"),K,kd,"kd");drawList()}
+
+$("books").addEventListener("click",e=>{const b=e.target.closest(".spine");if(!b)return;sub=b.dataset.s;q="";$("q").value="";store.set("hub-sub",sub);history.replaceState(null,"","#"+sub);all()});
+$("lv").addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(!b)return;lv=b.dataset.lv;store.set("hub-lv",lv);all()});
+$("kd").addEventListener("click",e=>{const b=e.target.closest("[data-kd]");if(!b)return;kd=b.dataset.kd;all()});
+$("q").addEventListener("input",e=>{q=e.target.value;drawList()});
+$("list").addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)done[who][id]=1;else delete done[who][id];store.set("hub-done",done);drawShelf();drawList()});
+[0,1].forEach(i=>$("p"+i).addEventListener("click",()=>{who=i;store.set("hub-who",who);all()}));
+$("ren").addEventListener("click",()=>{
+ const b=$("p"+who);const inp=document.createElement("input");inp.value=names[who];inp.maxLength=20;inp.setAttribute("aria-label","Learner name");inp.style.cssText="min-height:44px;font:16px Lexend,sans-serif;border:2px solid var(--ink);border-radius:999px;padding:0 14px;width:10em;background:var(--bg);color:var(--ink)";
+ b.replaceWith(inp);inp.focus();inp.select();
+ const fin=()=>{names[who]=inp.value.trim()||names[who];store.set("hub-names",names);inp.replaceWith(b);all()};
+ inp.addEventListener("keydown",e=>{if(e.key==="Enter")inp.blur()});inp.addEventListener("blur",fin,{once:true});
+});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h in S){sub=h;all()}});
+all();
+const cur=document.querySelector('.spine[aria-pressed=true]');if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+</script>
+</body>
+</html>

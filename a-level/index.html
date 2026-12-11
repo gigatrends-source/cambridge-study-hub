@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shanel: A Level PCM revision</title>
+<meta name="description" content="Revision hub for Cambridge International A Level Chemistry 9701, Physics 9702 and Mathematics 9709, June 2027 series: exam dates, topic checklists, a plan to the exams and free resources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141f);--ink:light-dark(#14213d,#eef1f7);--soft:light-dark(#5b6478,#a3abbd);--line:light-dark(#e3e6ee,#283044);--card:light-dark(#f6f7fb,#181e2d);--sun:#ffc83d;
+--ch:#0f8b6c;--ph:#3a5bd9;--ma:#c2410c;--r:#d64545;--a:#e0a800;--g:#1f9d55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--card)}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+h3{margin:0;font-size:18px;line-height:1.25}
+.lede{margin:10px 0 0;color:var(--soft);max-width:64ch}
+.sub{color:var(--soft);margin:0 0 18px;max-width:70ch}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+.count{display:flex;gap:12px;flex-wrap:wrap}
+.count div{background:var(--card);border-radius:14px;padding:12px 16px;flex:1 1 120px}
+.count b{display:block;font-size:34px;font-weight:800;line-height:1}
+.count span{font-size:13px;color:var(--soft)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.key{font-size:14px;padding:6px 12px;border-radius:999px;border:2px solid var(--line)}
+.key.hot{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 22%,var(--bg))}
+button{font:500 15px Lexend,sans-serif;color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.row span{color:var(--soft);font-size:14px;margin-right:4px}
+.exams{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.exams li{display:grid;grid-template-columns:7.5em 1fr auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--bg);border-left:6px solid var(--c)}
+.alt .exams li{background:var(--bg)}
+.exams .d{font-weight:700}
+.exams small{color:var(--soft);display:block;font-size:13px}
+.exams .n{font-size:13px;color:var(--soft);white-space:nowrap}
+.exams li.past{opacity:.45}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.phase{background:var(--card);border-radius:14px;padding:16px;border:3px solid transparent}
+.phase.now{border-color:var(--sun)}
+.phase .when{font-size:13px;color:var(--soft);font-weight:500}
+.phase ul{margin:8px 0 0;padding-left:1.1em;font-size:15px}
+.phase .tagnow{display:inline-block;background:var(--sun);color:#14213d;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 40px;margin-top:28px}
+.week{list-style:none;margin:0;padding:0}
+.week li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{min-height:48px;padding:0 20px;border-radius:12px 12px 0 0;border:0;border-bottom:5px solid var(--c);background:var(--card);cursor:pointer;font-weight:700;font-size:17px}
+.tab[aria-selected=true]{background:var(--c);color:#fff}
+.subj{--sc:var(--ch)}
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:6px 0 22px}
+.paper{background:var(--card);border-radius:12px;padding:10px 14px;font-size:14px}
+.paper b{display:block;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin:0 0 10px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--line)}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:flex;margin:6px 0 16px}
+.prog i{display:block;height:100%}
+.tgroup h3{margin:18px 0 8px;font-size:16px;color:var(--soft);font-weight:500}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.topic{display:flex;align-items:center;gap:10px;text-align:left;min-height:46px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.topic .dot{flex:none;width:16px;height:16px}
+.topic[data-s="1"]{border-color:var(--r)}.topic[data-s="1"] .dot{background:var(--r)}
+.topic[data-s="2"]{border-color:var(--a)}.topic[data-s="2"] .dot{background:var(--a)}
+.topic[data-s="3"]{border-color:var(--g)}.topic[data-s="3"] .dot{background:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin-top:10px}
+.card{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.card p{margin:0;font-size:14.5px;color:var(--soft);flex:1}
+.tag{align-self:flex-start;font-size:12.5px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--sc) 16%,var(--bg))}
+.tag.paid{background:color-mix(in srgb,var(--sun) 40%,var(--bg))}
+ol.steps{margin:0;padding-left:1.2em}ol.steps li{margin-bottom:8px}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+footer{font-size:13px;color:var(--soft)}
+@media(max-width:560px){.exams li{grid-template-columns:5.6em 1fr}.exams .n{grid-column:2}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Shanel's A Level PCM revision</h1>
+      <p class="lede">Cambridge International A Level Chemistry (9701), Physics (9702) and Mathematics (9709), June 2027 series. Exam dates, a plan to get there, a checklist for every syllabus topic and the best free resources.</p>
+    </div>
+    <div class="count" aria-live="polite">
+      <div><b id="cFirst">–</b><span>days to the first paper</span></div>
+      <div><b id="cWeeks">–</b><span>weeks of revision left</span></div>
+    </div>
+  </div>
+  <div class="keys">
+    <span class="key hot">Final entries deadline: 21 Feb 2027 (check with the school)</span>
+    <span class="key">Exams: 26 Apr to 11 Jun 2027</span>
+    <span class="key">Results: 28 Jul 2027</span>
+  </div>
+</div></header>
+
+<section class="band alt" id="exams"><div class="wrap">
+  <h2>Shanel's exam dates</h2>
+  <p class="sub">Full A Level route for each subject. The dates are from Cambridge's June 2027 timetable. Morning or afternoon depends on the timetable zone, so check the times on her statement of entry from the school.</p>
+  <div class="row" role="group" aria-label="Maths route">
+    <span>Maths 4th paper:</span>
+    <button class="chip" data-route="m">Mechanics (Paper 4)</button>
+    <button class="chip" data-route="s">Probability &amp; Statistics 2 (Paper 6)</button>
+  </div>
+  <ul class="exams" id="examList"></ul>
+  <p class="note">Practical (Paper 3) has two dates per science because Cambridge sets two versions. The school tells her which one she sits. If she already sat AS Level last year, she only takes Papers 4 and 5 in the sciences and Papers 3 and the 4th paper in Maths (ask the school).</p>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+  <h2>The plan to the exams</h2>
+  <p class="sub">About 19 weeks to the first paper. The highlighted block is where she should be this week.</p>
+  <div class="phases" id="phases"></div>
+  <div class="cols">
+    <div>
+      <h3 style="margin-bottom:8px">A normal school week (about 2 hours an evening)</h3>
+      <ul class="week">
+        <li><b>Mon</b><span>Chemistry: one red or amber topic, notes then topic questions</span></li>
+        <li><b>Tue</b><span>Maths: one topic, worked examples then past-paper questions</span></li>
+        <li><b>Wed</b><span>Physics: one topic, notes then topic questions</span></li>
+        <li><b>Thu</b><span>Chemistry or Maths (whichever has more red)</span></li>
+        <li><b>Fri</b><span>Physics, then 20 minutes of flashcards or formula practice</span></li>
+        <li><b>Sat</b><span>One timed past paper (rotate subjects), marked with the mark scheme</span></li>
+        <li><b>Sun</b><span>Rest. 30 minutes reviewing the mistake log and re-rating topics</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">How to use a past paper</h3>
+      <ol class="steps">
+        <li>Do it timed, with only a calculator and the data booklet or formula list.</li>
+        <li>Mark it strictly with the official mark scheme. Look at the exact words that earn marks.</li>
+        <li>Write every lost mark in a mistake log: topic, what went wrong, the correct method.</li>
+        <li>Turn that topic red or amber below and fix it during the week.</li>
+        <li>Redo the questions she lost marks on a week later, without looking.</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="subjects"><div class="wrap">
+  <h2>Topics and resources</h2>
+  <p class="sub">Tap a topic to rate it: red (don't get it), amber (shaky), green (exam ready). Ratings save on this device. Start by rating everything honestly in the first week.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panel" role="tabpanel"></div>
+</div></section>
+
+<section class="band" id="parents"><div class="wrap">
+  <div class="cols" style="margin-top:0">
+    <div>
+      <h2>For parents: do this now</h2>
+      <ol class="steps">
+        <li><b>Confirm her entries</b> with the school before 21 Feb 2027: which components (especially the Maths route and practical), and whether any AS papers were already taken.</li>
+        <li><b>Ask the school for the full past-paper archive.</b> Cambridge only publishes a few papers openly. Schools download every paper, mark scheme and examiner report from the Cambridge School Support Hub.</li>
+        <li><b>Ask about lab time</b> for Chemistry and Physics Paper 3 practice. Practical skills improve fastest with real equipment.</li>
+        <li><b>Plan a mock week</b> in late March: full papers in exam conditions, in the real order.</li>
+        <li><b>Check her calculator</b> is an approved scientific model and she knows it well.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Good to know</h2>
+      <ol class="steps">
+        <li>Chemistry and Physics Paper 4 are 2 hours each and carry the most marks. Give A Level content plenty of time.</li>
+        <li>Paper 5 in both sciences tests planning and data analysis, not new facts. Practise it with past papers, it is very learnable.</li>
+        <li>Maths Pure 3 builds on Pure 1. Weak algebra shows up everywhere, so fix it early.</li>
+        <li>All links here are free or official. Some sites (Save My Exams) are partly paid: the free part is still useful.</li>
+      </ol>
+    </div>
+  </div>
+  <footer class="note">Sources: Cambridge International syllabuses 9701 and 9702 (2025 to 2027), 9709 (2026 to 2027), June 2027 key dates and zone timetables. <a href="../">Back to the study hub</a>.</footer>
+</div></section>
+
+<script>
+const FIRST=new Date("2027-04-27T00:00:00"),TODAY=new Date();TODAY.setHours(0,0,0,0);
+const days=d=>Math.round((d-TODAY)/864e5);
+document.getElementById("cFirst").textContent=Math.max(0,days(FIRST));
+document.getElementById("cWeeks").textContent=Math.max(0,Math.floor(days(FIRST)/7));
+
+const SUBJ={ch:{n:"Chemistry",code:"9701",c:"var(--ch)"},ph:{n:"Physics",code:"9702",c:"var(--ph)"},ma:{n:"Maths",code:"9709",c:"var(--ma)"}};
+const EX=[
+["2027-04-27","ch","Paper 3 Practical (version 33)","2 h"],
+["2027-04-28","ma","Paper 1 Pure Mathematics 1","1 h 50"],
+["2027-04-29","ph","Paper 3 Practical (version 33)","2 h"],
+["2027-05-05","ch","Paper 4 A Level structured","2 h"],
+["2027-05-07","ma","Paper 4 Mechanics","1 h 15","m"],
+["2027-05-07","ma","Paper 6 Probability & Statistics 2","1 h 15","s"],
+["2027-05-10","ph","Paper 4 A Level structured","2 h"],
+["2027-05-11","ma","Paper 5 Probability & Statistics 1","1 h 15"],
+["2027-05-12","ph","Paper 2 AS structured","1 h 15"],
+["2027-05-12","ph","Paper 5 Planning, analysis & evaluation","1 h 15"],
+["2027-05-14","ma","Paper 3 Pure Mathematics 3","1 h 50"],
+["2027-05-18","ph","Paper 3 Practical (version 34)","2 h"],
+["2027-05-19","ch","Paper 2 AS structured","1 h 15"],
+["2027-05-19","ch","Paper 5 Planning, analysis & evaluation","1 h 15"],
+["2027-05-27","ch","Paper 3 Practical (version 34)","2 h"],
+["2027-06-08","ch","Paper 1 Multiple choice","1 h 15"],
+["2027-06-10","ph","Paper 1 Multiple choice","1 h 15"]];
+let route=localStorage.getItem("shanel-route")||"m";
+function drawExams(){
+  document.querySelectorAll("[data-route]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.route===route));
+  const fmt=new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",month:"short"});
+  document.getElementById("examList").innerHTML=EX.filter(e=>!e[4]||e[4]===route).map(e=>{
+    const d=new Date(e[0]+"T00:00:00"),n=days(d),s=SUBJ[e[1]];
+    return `<li style="--c:${s.c}" class="${n<0?"past":""}"><span class="d">${fmt.format(d)}</span><span>${s.n} ${s.code}: ${e[2]}<small>${e[3]}</small></span><span class="n">${n<0?"done":n===0?"today":"in "+n+" days"}</span></li>`}).join("");
+}
+document.querySelectorAll("[data-route]").forEach(b=>b.onclick=()=>{route=b.dataset.route;localStorage.setItem("shanel-route",route);drawExams();drawTab()});
+drawExams();
+
+const PH=[
+["2026-12-14","2027-01-24","1. Fill the gaps","AS content",["Week 1: rate every topic red, amber or green","Work through red AS topics in all three subjects","Topic questions after each topic, marked with mark schemes","Lighter week over Christmas, but keep 1 hour a day"]],
+["2027-01-25","2027-03-07","2. A Level depth","A Level content",["Chemistry topics 23 to 37, Physics 12 to 25, Maths Pure 3 and Paper 4 or 6","From February: one timed past paper per subject each week","Start Paper 5 (planning) practice in both sciences","Confirm exam entries with the school before 21 Feb"]],
+["2027-03-08","2027-04-18","3. Full papers","Exam practice",["Two full timed papers per subject per week","Keep the mistake log and re-rate topics every Sunday","Practical (Paper 3) practice in the school lab","Mock week in late March, in the real exam order"]],
+["2027-04-19","2027-06-10","4. Exam season","Paper by paper",["Revise in exam order, using the dates above","The day before each paper: one more past paper of that paper, then review mistakes only","Sleep and short sessions beat late nights","Multiple choice papers come last (8 and 10 June): practise them in May"]]];
+const fd=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short"});
+document.getElementById("phases").innerHTML=PH.map(p=>{const a=new Date(p[0]+"T00:00:00"),b=new Date(p[1]+"T23:59:59"),now=TODAY>=a&&TODAY<=b||(p===PH[0]&&TODAY<a);
+return `<div class="phase${now?" now":""}"><span class="when">${fd.format(a)} to ${fd.format(b)} · ${p[3]}</span><h3>${p[2]}${now?'<span class="tagnow">Now</span>':""}</h3><ul>${p[4].map(x=>`<li>${x}</li>`).join("")}</ul></div>`}).join("");
+
+const CHT=["Atomic structure","Atoms, molecules and stoichiometry","Chemical bonding","States of matter","Chemical energetics","Electrochemistry","Equilibria","Reaction kinetics","The Periodic Table: chemical periodicity","Group 2","Group 17","Nitrogen and sulfur","Introduction to AS organic chemistry","Hydrocarbons","Halogen compounds","Hydroxy compounds","Carbonyl compounds","Carboxylic acids and derivatives","Nitrogen compounds","Polymerisation","Organic synthesis","Analytical techniques"];
+const CHA=["Chemical energetics","Electrochemistry","Equilibria","Reaction kinetics","Group 2","Chemistry of transition elements","Introduction to A Level organic chemistry","Hydrocarbons","Halogen compounds","Hydroxy compounds","Carboxylic acids and derivatives","Nitrogen compounds","Polymerisation","Organic synthesis","Analytical techniques"];
+const PHT=["Physical quantities and units","Kinematics","Dynamics","Forces, density and pressure","Work, energy and power","Deformation of solids","Waves","Superposition","Electricity","D.C. circuits","Particle physics"];
+const PHA=["Motion in a circle","Gravitational fields","Temperature","Ideal gases","Thermodynamics","Oscillations","Electric fields","Capacitance","Magnetic fields","Alternating currents","Quantum physics","Nuclear physics","Medical physics","Astronomy and cosmology"];
+const num=(a,s)=>a.map((t,i)=>`${i+s}. ${t}`);
+const TOP={
+ch:[["AS Level topics (Papers 1, 2, 3 and 4)",num(CHT,1)],["A Level topics (Paper 4)",num(CHA,23)],["Skills papers",["Practical skills (Paper 3)","Planning, analysis and evaluation (Paper 5)"]]],
+ph:[["AS Level topics (Papers 1, 2, 3 and 4)",num(PHT,1)],["A Level topics (Paper 4)",num(PHA,12)],["Skills papers",["Practical skills (Paper 3)","Planning, analysis and evaluation (Paper 5)"]]],
+ma:[["Paper 1 · Pure Mathematics 1",["Quadratics","Functions","Coordinate geometry","Circular measure","Trigonometry","Series","Differentiation","Integration"]],
+["Paper 3 · Pure Mathematics 3",["Algebra","Logarithmic and exponential functions","Trigonometry","Differentiation","Integration","Numerical solution of equations","Vectors","Differential equations","Complex numbers"]],
+["Paper 4 · Mechanics",["Forces and equilibrium","Kinematics in a straight line","Momentum","Newton's laws of motion","Energy, work and power"],"m"],
+["Paper 5 · Probability & Statistics 1",["Representation of data","Permutations and combinations","Probability","Discrete random variables","The normal distribution"]],
+["Paper 6 · Probability & Statistics 2",["The Poisson distribution","Linear combinations of random variables","Continuous random variables","Sampling and estimation","Hypothesis tests"],"s"]]};
+const PAP={
+ch:[["Paper 1","Multiple choice, 40 marks, 1 h 15"],["Paper 2","AS structured, 60 marks, 1 h 15"],["Paper 3","Practical, 40 marks, 2 h"],["Paper 4","A Level structured, 100 marks, 2 h"],["Paper 5","Planning and analysis, 30 marks, 1 h 15"]],
+ph:[["Paper 1","Multiple choice, 40 marks, 1 h 15"],["Paper 2","AS structured, 60 marks, 1 h 15"],["Paper 3","Practical, 40 marks, 2 h"],["Paper 4","A Level structured, 100 marks, 2 h"],["Paper 5","Planning and analysis, 30 marks, 1 h 15"]],
+ma:[["Paper 1","Pure Mathematics 1, 1 h 50"],["Paper 3","Pure Mathematics 3, 1 h 50"],["Paper 4 or 6","Mechanics, or Probability & Statistics 2, 1 h 15"],["Paper 5","Probability & Statistics 1, 1 h 15"]]};
+// [title,url,tag,desc,paid]
+const RES={
+ch:[["Official syllabus 2025 to 2027","https://www.cambridgeinternational.org/Images/664563-2025-2027-syllabus.pdf","Official","Every learning outcome she can be tested on. Use it as the master checklist."],
+["Official past papers and mark schemes","https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-chemistry-9701/past-papers/","Past papers","Recent June papers, mark schemes, examiner report and specimen papers from Cambridge."],
+["Physics & Maths Tutor: CAIE Chemistry","https://www.physicsandmathstutor.com/chemistry-revision/a-level-caie/","Notes + questions","Free revision notes, questions by topic and past papers for 9701, organised by paper."],
+["Chemguide","https://www.chemguide.co.uk/","Explanations","Jim Clark's free, very clear explanations of A Level chemistry, especially organic and physical chemistry."],
+["Save My Exams: CIE A Level Chemistry","https://www.savemyexams.com/a-level/chemistry/cie/25/revision-notes/","Notes","Revision notes matched to the 2025 syllabus. Some free, full access paid.",1]],
+ph:[["Official syllabus 2025 to 2027","https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf","Official","Every learning outcome, plus the data and formulae list she gets in the exam."],
+["Official past papers and mark schemes","https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-physics-9702/past-papers/","Past papers","Recent June papers, mark schemes, examiner report and specimen papers from Cambridge."],
+["Physics & Maths Tutor: CAIE Physics","https://www.physicsandmathstutor.com/physics-revision/a-level-caie/","Notes + questions","Free notes, flashcards, questions by topic and past papers for all 25 topics, plus practical skills."],
+["Isaac Physics","https://isaacphysics.org/","Problem solving","Free physics problems from the University of Cambridge, graded by difficulty. Great for Paper 4 thinking."],
+["PhET simulations","https://phet.colorado.edu/","Simulations","Free interactive simulations for circuits, waves, fields and more."],
+["Save My Exams: CIE A Level Physics","https://www.savemyexams.com/a-level/physics/cie/25/revision-notes/","Notes","Revision notes matched to the 2025 syllabus. Some free, full access paid.",1]],
+ma:[["Official syllabus 2026 to 2027","https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf","Official","Every topic for each paper, plus the list of formulae (MF19) she gets in the exam."],
+["Official past papers and mark schemes","https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-mathematics-9709/past-papers/","Past papers","Recent June papers, mark schemes and examiner report from Cambridge."],
+["Physics & Maths Tutor: CAIE Maths papers","https://www.physicsandmathstutor.com/a-level-maths-papers/cie-paper-1/","Past papers","9709 past papers and mark schemes by paper (Pure 1 shown, other papers are linked from the same section)."],
+["Maths Genie: CIE worksheets","https://mathsgenie.co.uk/international-a-level/maths/cie/worksheets","Practice","Free past-paper questions sorted by topic, with worked solutions."],
+["Cognito: CIE A Level Maths","https://cognito.org/courses/alevel/maths/cie/past-papers/by-year","Videos","Free short videos and past papers for the Cambridge maths course."],
+["Online Math Learning: 9709 worked papers","https://www.onlinemathlearning.com/9709-12-o-24.html","Worked solutions","Free step-by-step video solutions to recent 9709 papers, question by question."],
+["Save My Exams: CIE Maths Pure 1","https://www.savemyexams.com/a-level/maths_pure-1/cie/20/","Notes","Notes and topic questions for each 9709 paper. Some free, full access paid.",1],
+["Desmos graphing calculator","https://www.desmos.com/calculator","Tool","Free graphing tool for checking curves, functions and transformations."]]};
+
+let tab=localStorage.getItem("shanel-tab")||"ch";
+const S=JSON.parse(localStorage.getItem("shanel-rate")||"{}");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function drawTabs(){document.getElementById("tabs").innerHTML=Object.entries(SUBJ).map(([k,s])=>`<button class="tab" role="tab" style="--c:${s.c}" aria-selected="${k===tab}" data-t="${k}">${s.n} ${s.code}</button>`).join("");
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.t;localStorage.setItem("shanel-tab",tab);drawTabs();drawTab()})}
+function drawTab(){
+  const s=SUBJ[tab],groups=TOP[tab].filter(g=>!g[2]||g[2]===route);
+  const ids=groups.flatMap(g=>g[1].map(t=>tab+"|"+g[0]+"|"+t));
+  const c=[0,0,0,0];ids.forEach(i=>c[S[i]||0]++);const tot=ids.length,w=n=>(100*n/tot).toFixed(1)+"%";
+  document.getElementById("panel").innerHTML=`<div class="subj" style="--sc:${s.c}">
+  <div class="papers">${PAP[tab].map(p=>`<div class="paper"><b>${p[0]}</b>${p[1]}</div>`).join("")}</div>
+  <div class="legend"><span><i class="dot" style="background:var(--g)"></i>${c[3]} green</span><span><i class="dot" style="background:var(--a)"></i>${c[2]} amber</span><span><i class="dot" style="background:var(--r)"></i>${c[1]} red</span><span><i class="dot"></i>${c[0]} not rated</span></div>
+  <div class="prog" aria-hidden="true"><i style="width:${w(c[3])};background:var(--g)"></i><i style="width:${w(c[2])};background:var(--a)"></i><i style="width:${w(c[1])};background:var(--r)"></i></div>
+  ${groups.map(g=>`<div class="tgroup"><h3>${g[0]}</h3><div class="topics">${g[1].map(t=>{const id=tab+"|"+g[0]+"|"+t;return `<button class="topic" data-id="${esc(id)}" data-s="${S[id]||0}" aria-label="${esc(t)}: ${["not rated","red","amber","green"][S[id]||0]}"><i class="dot"></i>${esc(t)}</button>`}).join("")}</div></div>`).join("")}
+  <h3 style="margin:28px 0 0">Resources</h3>
+  <div class="grid">${RES[tab].map(r=>`<div class="card"><span class="tag${r[4]?" paid":""}">${r[2]}${r[4]?" · partly paid":""}</span><h3><a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a></h3><p>${esc(r[3])}</p></div>`).join("")}</div></div>`;
+  document.querySelectorAll(".topic").forEach(b=>b.onclick=()=>{const id=b.dataset.id;S[id]=((S[id]||0)+1)%4;localStorage.setItem("shanel-rate",JSON.stringify(S));const y=window.scrollY;drawTab();window.scrollTo(0,y);document.querySelector(`.topic[data-id="${CSS.escape(id)}"]`)?.focus()});
+}
+drawTabs();drawTab();
+</script>
+</body>
+</html>
